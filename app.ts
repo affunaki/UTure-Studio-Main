@@ -541,11 +541,13 @@ function initApp(): void {
     if (sign) sign.textContent = isOpen ? "−" : "+";
   });
 
+
   // Форма кастингу
   document.getElementById("casting-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const form = e.target as HTMLFormElement;
-    const nameInput = document.getElementById("applicant-name") as HTMLInputElement;
+
+    const form = e.currentTarget as HTMLFormElement;
+    const nameInput = document.getElementById("applicant-name") as HTMLInputElement | null;
     const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
 
     const formData = new FormData(form);
@@ -562,15 +564,18 @@ function initApp(): void {
         method: "POST",
         body: formData
       });
+
       const data = await response.json();
 
       if (response.ok && data.success) {
-        showToast(`Дякуємо, ${nameInput.value.trim()}! Заявку успішно надіслано.`);
+        const applicantName = nameInput?.value.trim() ?? "";
+        showToast(`Дякуємо${applicantName ? `, ${applicantName}` : ""}! Заявку успішно надіслано.`);
         form.reset();
       } else {
         showToast(data.message || "Помилка при відправці. Спробуйте ще раз.");
       }
     } catch (error) {
+      console.error("Form submit error:", error);
       showToast("Помилка мережі. Перевірте підключення.");
     } finally {
       if (submitBtn) {
