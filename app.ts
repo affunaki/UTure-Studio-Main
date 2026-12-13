@@ -542,12 +542,42 @@ function initApp(): void {
   });
 
   // Форма кастингу
-  document.getElementById("casting-form")?.addEventListener("submit", (e) => {
+  document.getElementById("casting-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const form = e.target as HTMLFormElement;
     const nameInput = document.getElementById("applicant-name") as HTMLInputElement;
-    showToast(`Дякуємо, ${nameInput.value.trim()}! Заявку успішно надіслано.`);
-    form.reset();
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+
+    const formData = new FormData(form);
+    formData.append("access_key", "0cd9e13d-5a0c-4def-aba8-5e167a83ef96");
+
+    const originalText = submitBtn?.textContent ?? "";
+    if (submitBtn) {
+      submitBtn.textContent = "Надсилаємо...";
+      submitBtn.disabled = true;
+    }
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        showToast(`Дякуємо, ${nameInput.value.trim()}! Заявку успішно надіслано.`);
+        form.reset();
+      } else {
+        showToast(data.message || "Помилка при відправці. Спробуйте ще раз.");
+      }
+    } catch (error) {
+      showToast("Помилка мережі. Перевірте підключення.");
+    } finally {
+      if (submitBtn) {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    }
   });
 
   // Початковий рендер і хеш-роутинг
