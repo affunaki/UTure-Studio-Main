@@ -501,11 +501,44 @@ function initApp() {
 
   const form = document.getElementById("casting-form");
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nameInput = document.getElementById("applicant-name");
-      showToast(`Дякуємо, ${nameInput.value.trim()}! Заявку успішно надіслано.`);
-      form.reset();
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      const formData = new FormData(form);
+      formData.append("access_key", "0cd9e13d-5a0c-4def-aba8-5e167a83ef96");
+      formData.append("subject", "Нова заявка на кастинг — UTure Studio");
+
+      const originalText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.textContent = "Надсилаємо...";
+        submitBtn.disabled = true;
+      }
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          const applicantName = nameInput ? nameInput.value.trim() : "";
+          showToast(`Дякуємо${applicantName ? `, ${applicantName}` : ""}! Заявку успішно надіслано.`);
+          form.reset();
+        } else {
+          showToast(data.message || "Помилка під час відправки. Спробуйте ще раз.");
+        }
+      } catch (err) {
+        console.error("Casting form error:", err);
+        showToast("Помилка мережі. Перевірте з'єднання.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        }
+      }
     });
   }
 
