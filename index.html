@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ГолосКадр — Блог команди дубляжу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Шапка сайту -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#news" class="brand" data-tab-link="news">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </span>
+        <span class="brand-text">Голос<strong>Кадр</strong></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
+        <button class="nav-tab active" data-tab="news" type="button">Новини</button>
+        <button class="nav-tab" data-tab="projects" type="button">Проєкти</button>
+        <button class="nav-tab" data-tab="team" type="button">Команда</button>
+        <button class="nav-tab" data-tab="glossary" type="button">База знань</button>
+        <button class="nav-tab" data-tab="contact" type="button">Кастинг</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Змінити тему">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Вкладка 1: Новини -->
+    <section class="tab-panel active" id="tab-news" data-panel="news">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <span class="badge badge-accent">Свіжий реліз</span>
+          <h1>Озвучуємо історії так, щоб вони звучали рідною</h1>
+          <p>Блог студії та фан-спільноти дубляжу: новини релізів, бекстейдж зі звукозапису, прогрес поточних проєктів і секрети акторської майстерності.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-goto-tab="projects">Стан проєктів</button>
+            <button class="btn btn-ghost" type="button" data-goto-tab="contact">Потрапити в команду</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-value">14</span>
+            <span class="stat-label">Релізів за рік</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">4</span>
+            <span class="stat-label">У роботі зараз</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">12</span>
+            <span class="stat-label">Акторів голосу</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="news-filters" role="group" aria-label="Фільтр новин">
+          <button class="pill active" data-category="all" type="button">Усі новини</button>
+          <button class="pill" data-category="release" type="button">Релізи</button>
+          <button class="pill" data-category="backstage" type="button">За лаштунками</button>
+          <button class="pill" data-category="announcement" type="button">Анонси</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="news-search" placeholder="Пошук новин..." aria-label="Пошук новин" />
+        </div>
+      </div>
+
+      <div class="cards-grid" id="news-grid"></div>
+    </section>
+
+    <!-- Вкладка 2: Проєкти (Трекер дубляжу) -->
+    <section class="tab-panel" id="tab-projects" data-panel="projects">
+      <div class="section-header">
+        <div>
+          <h2>Трекер дубляжу</h2>
+          <p>Актуальний статус перекладу, озвучення та зведення звуку для наших поточних релізів.</p>
+        </div>
+        <div class="filter-pills" id="project-filters">
+          <button class="pill active" data-status="all" type="button">Усі</button>
+          <button class="pill" data-status="recording" type="button">Озвучення</button>
+          <button class="pill" data-status="mixing" type="button">Зведення</button>
+          <button class="pill" data-status="done" type="button">Готово</button>
+        </div>
+      </div>
+      <div class="projects-list" id="projects-list"></div>
+    </section>
+
+    <!-- Вкладка 3: Команда -->
+    <section class="tab-panel" id="tab-team" data-panel="team">
+      <div class="section-header">
+        <div>
+          <h2>Команда та актори озвучення</h2>
+          <p>Люди, чиї голоси, переклади та саунд-дизайн оживляють улюблених персонажів.</p>
+        </div>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
+    </section>
+
+    <!-- Вкладка 4: База знань (Глосарій + FAQ) -->
+    <section class="tab-panel" id="tab-glossary" data-panel="glossary">
+      <div class="section-header">
+        <div>
+          <h2>База знань: як створюється дубляж</h2>
+          <p>Термінологія студії звукозапису та відповіді на часті запитання глядачів.</p>
+        </div>
+      </div>
+      <div class="knowledge-layout">
+        <div>
+          <h3 class="subsection-title">Словничок дубляжу</h3>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+        <div>
+          <h3 class="subsection-title">Часті запитання (FAQ)</h3>
+          <div class="accordion" id="faq-accordion"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вкладка 5: Кастинг та контакти -->
+    <section class="tab-panel" id="tab-contact" data-panel="contact">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <span class="badge badge-accent">Набір відкрито</span>
+          <h2>Хочеш спробувати себе в дубляжі?</h2>
+          <p>Ми завжди шукаємо нові голоси, перекладачів-адаптаторів та звукорежисерів. Заповни коротку анкету — і ми надішлемо тестовий уривок.</p>
+          <ul class="checklist">
+            <li>Наявність базового мікрофона (або можливість запису в студії)</li>
+            <li>Вільне володіння українською мовою та чітка дикція</li>
+            <li>Бажання працювати в команді та вчитися новому</li>
+          </ul>
+        </div>
+
+        <form class="contact-form card" id="casting-form">
+          <div class="form-group">
+            <label for="applicant-name">Ім'я або нікнейм</label>
+            <input type="text" id="applicant-name" name="name" required placeholder="Наприклад, Олена Коваленко" />
+          </div>
+          <div class="form-group">
+            <label for="applicant-email">Контакт (Email або Telegram)</label>
+            <input type="text" id="applicant-email" name="contact" required placeholder="@username або email@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="applicant-role">Бажаний напрям</label>
+            <select id="applicant-role" name="role">
+              <option value="voice">Актор / Акторка озвучення</option>
+              <option value="translator">Перекладач / Адаптатор тексту</option>
+              <option value="sound">Звукорежисер / Саунд-дизайнер</option>
+              <option value="editor">Таймінг / Редактура</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="applicant-note">Про себе та посилання на демо (якщо є)</label>
+            <textarea id="applicant-note" name="note" rows="4" placeholder="Розкажіть про досвід, тембр голосу або улюблені жанри..."></textarea>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Надіслати заявку</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальне вікно для читання новини -->
+  <div class="modal-backdrop" id="article-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Закрити">&times;</button>
+      <div class="modal-meta">
+        <span class="badge" id="modal-category"></span>
+        <span id="modal-date"></span>
+      </div>
+      <h2 id="modal-title"></h2>
+      <p class="modal-author" id="modal-author"></p>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modal-like-btn" type="button">
+          ♥ Підтримати (<span id="modal-likes-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Спливаючі сповіщення (Toast) -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 ГолосКадр — Скелет блогу команди дубляжу.</p>
+      <div class="footer-links">
+        <a href="#news" data-tab-link="news">Новини</a>
+        <a href="#projects" data-tab-link="projects">Проєкти</a>
+        <a href="#glossary" data-tab-link="glossary">База знань</a>
+        <a href="#contact" data-tab-link="contact">Кастинг</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
