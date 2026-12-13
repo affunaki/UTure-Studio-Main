@@ -8,6 +8,7 @@
   --bg-card: #1d212d;
   --border: #2a3040;
   --text: #f1f5f9;
+  --head-text: #FDE910;
   --text-muted: #94a3b8;
   --accent: #7c5cff;
   --accent-hover: #6a47f5;
@@ -82,7 +83,7 @@ body {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--text);
+  color: var(--head-text);
   font-size: 1.15rem;
 }
 
@@ -174,8 +175,15 @@ body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Герой-блок */
@@ -764,6 +772,7 @@ body {
 
 /* Адаптивність */
 @media (max-width: 860px) {
+
   .hero-banner,
   .knowledge-layout,
   .contact-wrapper,
